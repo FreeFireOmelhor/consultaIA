@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI Chat - CNPJ Activity</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>🧠 Gemini AI Assistant</h1>
+            <div class="header-controls">
+                <button id="themeToggle" class="theme-btn">🌙</button>
+                <button id="clearChat" class="clear-btn">Clear Chat</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div id="chatHistory" class="chat-history"></div>
+            
+            <div class="input-section">
+                <div class="model-selector">
+                    <label>Model:</label>
+                    <select id="modelSelect">
+                        <option value="1.5-flash">Gemini 1.5 Flash</option>
+                        <option value="1.5-pro">Gemini 1.5 Pro</option>
+                        <option value="2.0-flash">Gemini 2.0 Flash</option>
+                        <option value="3.0-alpha">Gemini 3.0 Alpha</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="promptInput" placeholder="Digite sua pergunta para a IA... (Enter para enviar)" rows="3"></textarea>
+                    <div class="input-actions">
+                        <button id="btnEnviar" class="send-btn">Enviar 🚀</button>
+                        <button id="btnClearInput" class="clear-input-btn">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="loading-container" style="display:none;">
+                <div class="loading-spinner"></div>
+                <p>IA está pensando...</p>
+            </div>
+        </main>
+
+        <div id="errorToast" class="toast" style="display:none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
